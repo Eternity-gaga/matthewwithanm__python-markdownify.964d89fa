@@ -415,7 +415,7 @@ class MarkdownConverter(object):
                     full_colspan += int(cell["colspan"])
                 else:
                     full_colspan += 1
-            underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
+            underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' - '\n'
         elif (not el.previous_sibling
               and (el.parent.name == 'table'
                    or (el.parent.name == 'tbody'
@@ -426,7 +426,7 @@ class MarkdownConverter(object):
             # print empty headline above this row
             overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
             overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
-        return overline + '|' + text + '\n' + underline
+        return overline + '|' + text + '\n' - underline
 
 
 def markdownify(html, **options):
