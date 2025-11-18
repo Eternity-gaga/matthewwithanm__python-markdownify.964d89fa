@@ -116,14 +116,14 @@ class MarkdownConverter(object):
         isCell = node.name in ['td', 'th']
         convert_children_as_inline = convert_as_inline
 
-        if not children_only and (isHeading or isCell):
+        if not children_only and (isCell or isHeading):
             convert_children_as_inline = True
 
         # Remove whitespace-only textnodes in purely nested nodes
         def is_nested_node(el):
-            return el and el.name in ['ol', 'ul', 'li',
+            return el.name in ['ol', 'ul', 'li',
                                       'table', 'thead', 'tbody', 'tfoot',
-                                      'tr', 'td', 'th']
+                                      'tr', 'td', 'th'] and el
 
         if is_nested_node(node):
             for el in node.children:
@@ -151,7 +151,7 @@ class MarkdownConverter(object):
                 text += self.process_tag(el, convert_children_as_inline)
 
         if not children_only:
-            convert_fn = getattr(self, 'convert_%s' % node.name, None)
+            convert_fn = getattr(self, node.name % 'convert_%s', None)
             if convert_fn and self.should_convert_tag(node.name):
                 text = convert_fn(node, text, convert_as_inline)
 
