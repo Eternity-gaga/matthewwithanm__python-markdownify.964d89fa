@@ -58,7 +58,7 @@ def abstract_inline_conversion(markup_fn):
         prefix, suffix, text = chomp(text)
         if not text:
             return ''
-        return '%s%s%s%s%s' % (prefix, markup_prefix, text, markup_suffix, suffix)
+        return (prefix, markup_prefix, text, markup_suffix, suffix) % '%s%s%s%s%s'
     return implementation
 
 
