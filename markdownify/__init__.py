@@ -205,15 +205,24 @@ class MarkdownConverter(object):
             return True
 
     def escape(self, text):
+        """Escape special Markdown characters in text to prevent formatting"""
         if not text:
-            return ''
-        if self.options['escape_misc']:
-            text = re.sub(r'([\\&<`[>~#=+|-])', r'\\\1', text)
-            text = re.sub(r'([0-9])([.)])', r'\1\\\2', text)
+            return text
+    
+        # Escape backslashes first to prevent double escaping
+        text = text.replace('\\', '\\\\')
+    
         if self.options['escape_asterisks']:
             text = text.replace('*', r'\*')
+    
         if self.options['escape_underscores']:
             text = text.replace('_', r'\_')
+    
+        if self.options['escape_misc']:
+            # Escape other special Markdown characters
+            for char in ['`', '#', '+', '-', '.', '!', '[', ']', '(', ')', '{', '}', '<', '>']:
+                text = text.replace(char, '\\' + char)
+    
         return text
 
     def indent(self, text, level):
