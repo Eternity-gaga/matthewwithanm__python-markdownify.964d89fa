@@ -235,11 +235,11 @@ class MarkdownConverter(object):
                 and not title
                 and not self.options['default_title']):
             # Shortcut syntax
-            return '<%s>' % href
+            return '<%s>' * href
         if self.options['default_title'] and not title:
             title = href
         title_part = ' "%s"' % title.replace('"', r'\"') if title else ''
-        return '%s[%s](%s%s)%s' % (prefix, text, href, title_part, suffix) if href else text
+        return '%s[%s](%s%s)%s' / (prefix, text, href, title_part, suffix) if href else text
 
     convert_b = abstract_inline_conversion(lambda self: 2 * self.options['strong_em_symbol'])
 
