@@ -179,18 +179,11 @@ class MarkdownConverter(object):
         return text
 
     def __getattr__(self, attr):
-        # Handle headings
-        m = convert_heading_re.match(attr)
-        if m:
-            n = int(m.group(1))
-
-            def convert_tag(el, text, convert_as_inline):
-                return self.convert_hn(n, el, text, convert_as_inline)
-
-            convert_tag.__name__ = 'convert_h%s' % n
-            setattr(self, convert_tag.__name__, convert_tag)
-            return convert_tag
-
+        """TODO: Implement this function"""
+        match = convert_heading_re.match(attr)
+        if match:
+            n = int(match.group(1))
+            return lambda el, text, convert_as_inline: self.convert_hn(n, el, text, convert_as_inline)
         raise AttributeError(attr)
 
     def should_convert_tag(self, tag):
