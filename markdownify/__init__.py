@@ -87,7 +87,7 @@ class MarkdownConverter(object):
         wrap = False
         wrap_width = 80
 
-    class Options(DefaultOptions):
+    class Options():
         pass
 
     def __init__(self, **options):
