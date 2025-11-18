@@ -224,7 +224,6 @@ class MarkdownConverter(object):
         return '%s\n%s\n\n' % (text, pad_char * len(text)) if text else ''
 
     def convert_a(self, el, text, convert_as_inline):
-        prefix, suffix, text = chomp(text)
         if not text:
             return ''
         href = el.get('href')
