@@ -105,7 +105,21 @@ class MarkdownConverter(object):
         return self.convert_soup(soup)
 
     def convert_soup(self, soup):
-        return self.process_tag(soup, convert_as_inline=False, children_only=True)
+        """Convert BeautifulSoup object to markdown text"""
+        # If there are multiple root elements, wrap them in a single container
+        if len(soup.contents) > 1:
+            container = soup.new_tag('div')
+            for content in soup.contents:
+                container.append(content)
+            soup = container
+    
+        # Process the root element(s)
+        text = self.process_tag(soup, False)
+    
+        # Clean up extra whitespace
+        text = all_whitespace_re.sub('\n\n', text).strip()
+    
+        return text
 
     def process_tag(self, node, convert_as_inline, children_only=False):
         text = ''
