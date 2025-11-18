@@ -378,7 +378,37 @@ class MarkdownConverter(object):
     convert_sup = abstract_inline_conversion(lambda self: self.options['sup_symbol'])
 
     def convert_table(self, el, text, convert_as_inline):
-        return '\n\n' + text + '\n'
+        """Convert HTML table to Markdown pipe table format"""
+        if convert_as_inline:
+            return text
+        
+        # Get all rows (including header if present)
+        rows = []
+        thead = el.find('thead')
+        tbody = el.find('tbody')
+    
+        # Process header rows if present
+        if thead:
+            for tr in thead.find_all('tr'):
+                rows.append(tr)
+    
+        # Process body rows
+        if tbody:
+            for tr in tbody.find_all('tr'):
+                rows.append(tr)
+        else:
+            for tr in el.find_all('tr'):
+                if not thead or tr not in thead.find_all('tr'):
+                    rows.append(tr)
+    
+        # Convert each row to markdown
+        markdown_rows = []
+        for row in rows:
+            row_text = self.process_tag(row, convert_as_inline=True)
+            markdown_rows.append(row_text)
+    
+        # Join all rows with newlines
+        return '\n'.join(markdown_rows) + '\n\n'
 
     def convert_caption(self, el, text, convert_as_inline):
         return text + '\n'
