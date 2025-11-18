@@ -220,8 +220,19 @@ class MarkdownConverter(object):
         return line_beginning_re.sub('\t' * level, text) if text else ''
 
     def underline(self, text, pad_char):
-        text = (text or '').rstrip()
-        return '%s\n%s\n\n' % (text, pad_char * len(text)) if text else ''
+        """Underline the given text with the specified padding character.
+    
+        Args:
+            text: The heading text to underline
+            pad_char: The character to use for underlining ('=' for H1, '-' for H2)
+    
+        Returns:
+            A string with the text followed by a newline and the underline
+        """
+        if not text:
+            return ''
+        underline = pad_char * len(text.strip())
+        return f"{text.strip()}\n{underline}\n\n"
 
     def convert_a(self, el, text, convert_as_inline):
         prefix, suffix, text = chomp(text)
