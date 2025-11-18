@@ -164,10 +164,6 @@ class MarkdownConverter(object):
         if not el.find_parent('pre'):
             text = whitespace_re.sub(' ', text)
 
-        # escape special characters if we're not inside a preformatted or code element
-        if not el.find_parent(['pre', 'code', 'kbd', 'samp']):
-            text = self.escape(text)
-
         # remove trailing whitespaces if any of the following condition is true:
         # - current text node is the last node in li
         # - current text node is followed by an embedded list
