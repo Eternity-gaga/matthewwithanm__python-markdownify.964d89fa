@@ -251,13 +251,12 @@ class MarkdownConverter(object):
         return '\n' + (line_beginning_re.sub('> ', text.strip()) + '\n\n') if text else ''
 
     def convert_br(self, el, text, convert_as_inline):
+        """Convert br tags to markdown line breaks"""
         if convert_as_inline:
-            return ""
-
-        if self.options['newline_style'].lower() == BACKSLASH:
+            return ' '
+        if self.options['newline_style'] == BACKSLASH:
             return '\\\n'
-        else:
-            return '  \n'
+        return '  \n'
 
     def convert_code(self, el, text, convert_as_inline):
         if el.parent.name == 'pre':
