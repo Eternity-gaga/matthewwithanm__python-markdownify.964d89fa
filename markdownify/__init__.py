@@ -108,53 +108,37 @@ class MarkdownConverter(object):
         return self.process_tag(soup, convert_as_inline=False, children_only=True)
 
     def process_tag(self, node, convert_as_inline, children_only=False):
+        """Process an HTML node and its children, converting to Markdown"""
+        if isinstance(node, Comment) or isinstance(node, Doctype):
+            return ''
+
+        if isinstance(node, NavigableString):
+            return self.process_text(node)
+
+        if not self.should_convert_tag(node.name):
+            return ''
+
+        if children_only:
+            return self.__process_children(node, convert_as_inline)
+
+        converter = getattr(self, 'convert_%s' % node.name, None)
+        if not converter and html_heading_re.match(node.name):
+            # Handle h1-h6 headings
+            heading_level = int(node.name[1])
+            converter = getattr(self, 'convert_h%s' % heading_level, None)
+
+        text = self.__process_children(node, convert_as_inline)
+
+        if converter:
+            return converter(node, text, convert_as_inline)
+        else:
+            return text
+
+    def __process_children(self, node, convert_as_inline):
+        """Process all child nodes of the given node"""
         text = ''
-
-        # markdown headings or cells can't include
-        # block elements (elements w/newlines)
-        isHeading = html_heading_re.match(node.name) is not None
-        isCell = node.name in ['td', 'th']
-        convert_children_as_inline = convert_as_inline
-
-        if not children_only and (isHeading or isCell):
-            convert_children_as_inline = True
-
-        # Remove whitespace-only textnodes in purely nested nodes
-        def is_nested_node(el):
-            return el and el.name in ['ol', 'ul', 'li',
-                                      'table', 'thead', 'tbody', 'tfoot',
-                                      'tr', 'td', 'th']
-
-        if is_nested_node(node):
-            for el in node.children:
-                # Only extract (remove) whitespace-only text node if any of the
-                # conditions is true:
-                # - el is the first element in its parent
-                # - el is the last element in its parent
-                # - el is adjacent to an nested node
-                can_extract = (not el.previous_sibling
-                               or not el.next_sibling
-                               or is_nested_node(el.previous_sibling)
-                               or is_nested_node(el.next_sibling))
-                if (isinstance(el, NavigableString)
-                        and six.text_type(el).strip() == ''
-                        and can_extract):
-                    el.extract()
-
-        # Convert the children first
         for el in node.children:
-            if isinstance(el, Comment) or isinstance(el, Doctype):
-                continue
-            elif isinstance(el, NavigableString):
-                text += self.process_text(el)
-            else:
-                text += self.process_tag(el, convert_children_as_inline)
-
-        if not children_only:
-            convert_fn = getattr(self, 'convert_%s' % node.name, None)
-            if convert_fn and self.should_convert_tag(node.name):
-                text = convert_fn(node, text, convert_as_inline)
-
+            text += self.process_tag(el, convert_as_inline)
         return text
 
     def process_text(self, el):
