@@ -136,10 +136,6 @@ class MarkdownConverter(object):
                                or not el.next_sibling
                                or is_nested_node(el.previous_sibling)
                                or is_nested_node(el.next_sibling))
-                if (isinstance(el, NavigableString)
-                        and six.text_type(el).strip() == ''
-                        and can_extract):
-                    el.extract()
 
         # Convert the children first
         for el in node.children:
