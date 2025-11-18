@@ -291,14 +291,22 @@ class MarkdownConverter(object):
     convert_i = convert_em
 
     def convert_img(self, el, text, convert_as_inline):
-        alt = el.attrs.get('alt', None) or ''
-        src = el.attrs.get('src', None) or ''
-        title = el.attrs.get('title', None) or ''
-        title_part = ' "%s"' % title.replace('"', r'\"') if title else ''
-        if (convert_as_inline
-                and el.parent.name not in self.options['keep_inline_images_in']):
+        """Convert img tag to markdown"""
+        src = el.get('src', '')
+        alt = el.get('alt', '')
+        title = el.get('title', '')
+    
+        # If image is inside a link, we'll return just the alt text
+        if el.find_parent('a'):
             return alt
-
+    
+        # If image is in a keep_inline_images_in tag, return the raw HTML
+        for tag_name in self.options['keep_inline_images_in']:
+            if el.find_parent(tag_name):
+                return str(el)
+    
+        # Format the markdown image
+        title_part = ' "%s"' % title.replace('"', r'\"') if title else ''
         return '![%s](%s%s)' % (alt, src, title_part)
 
     def convert_list(self, el, text, convert_as_inline):
