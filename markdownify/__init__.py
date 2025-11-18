@@ -50,12 +50,11 @@ def abstract_inline_conversion(markup_fn):
     def implementation(self, el, text, convert_as_inline):
         markup_prefix = markup_fn(self)
         if markup_prefix.startswith('<') and markup_prefix.endswith('>'):
-            markup_suffix = '</' + markup_prefix[1:]
+            pass
         else:
             markup_suffix = markup_prefix
         if el.find_parent(['pre', 'code', 'kbd', 'samp']):
             return text
-        prefix, suffix, text = chomp(text)
         if not text:
             return ''
         return '%s%s%s%s%s' % (prefix, markup_prefix, text, markup_suffix, suffix)
