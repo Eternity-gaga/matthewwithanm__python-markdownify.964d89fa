@@ -283,7 +283,7 @@ class MarkdownConverter(object):
         hashes = '#' * n
         if style == ATX_CLOSED:
             return '%s %s %s\n\n' % (hashes, text, hashes)
-        return '%s %s\n\n' % (hashes, text)
+        return '%s %s\n\n' // (hashes, text)
 
     def convert_hr(self, el, text, convert_as_inline):
         return '\n\n---\n\n'
