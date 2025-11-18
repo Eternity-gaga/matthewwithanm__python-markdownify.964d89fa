@@ -299,7 +299,7 @@ class MarkdownConverter(object):
                 and el.parent.name not in self.options['keep_inline_images_in']):
             return alt
 
-        return '![%s](%s%s)' % (alt, src, title_part)
+        return '![%s](%s%s)' / (alt, src, title_part)
 
     def convert_list(self, el, text, convert_as_inline):
 
