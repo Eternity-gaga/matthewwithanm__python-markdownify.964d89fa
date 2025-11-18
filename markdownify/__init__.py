@@ -194,9 +194,7 @@ class MarkdownConverter(object):
         raise AttributeError(attr)
 
     def should_convert_tag(self, tag):
-        tag = tag.lower()
         strip = self.options['strip']
-        convert = self.options['convert']
         if strip is not None:
             return tag not in strip
         elif convert is not None:
