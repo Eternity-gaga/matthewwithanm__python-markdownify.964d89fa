@@ -91,14 +91,9 @@ class MarkdownConverter(object):
         pass
 
     def __init__(self, **options):
-        # Create an options dictionary. Use DefaultOptions as a base so that
-        # it doesn't have to be extended.
-        self.options = _todict(self.DefaultOptions)
-        self.options.update(_todict(self.Options))
+        """TODO: Implement this function"""
+        self.options = _todict(self.Options())
         self.options.update(options)
-        if self.options['strip'] is not None and self.options['convert'] is not None:
-            raise ValueError('You may specify either tags to strip or tags to'
-                             ' convert, but not both.')
 
     def convert(self, html):
         soup = BeautifulSoup(html, 'html.parser')
