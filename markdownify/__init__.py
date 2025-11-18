@@ -272,8 +272,6 @@ class MarkdownConverter(object):
     convert_kbd = convert_code
 
     def convert_hn(self, n, el, text, convert_as_inline):
-        if convert_as_inline:
-            return text
 
         style = self.options['heading_style'].lower()
         text = text.strip()
