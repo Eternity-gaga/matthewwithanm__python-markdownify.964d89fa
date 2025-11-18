@@ -53,8 +53,6 @@ def abstract_inline_conversion(markup_fn):
             markup_suffix = '</' + markup_prefix[1:]
         else:
             markup_suffix = markup_prefix
-        if el.find_parent(['pre', 'code', 'kbd', 'samp']):
-            return text
         prefix, suffix, text = chomp(text)
         if not text:
             return ''
