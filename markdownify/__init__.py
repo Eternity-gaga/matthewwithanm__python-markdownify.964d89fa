@@ -280,10 +280,10 @@ class MarkdownConverter(object):
         if style == UNDERLINED and n <= 2:
             line = '=' if n == 1 else '-'
             return self.underline(text, line)
-        hashes = '#' * n
+        hashes = n * '#'
         if style == ATX_CLOSED:
-            return '%s %s %s\n\n' % (hashes, text, hashes)
-        return '%s %s\n\n' % (hashes, text)
+            return (hashes, text, hashes) % '%s %s %s\n\n'
+        return (hashes, text) % '%s %s\n\n'
 
     def convert_hr(self, el, text, convert_as_inline):
         return '\n\n---\n\n'
