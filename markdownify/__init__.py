@@ -121,9 +121,14 @@ class MarkdownConverter(object):
 
         # Remove whitespace-only textnodes in purely nested nodes
         def is_nested_node(el):
-            return el and el.name in ['ol', 'ul', 'li',
-                                      'table', 'thead', 'tbody', 'tfoot',
-                                      'tr', 'td', 'th']
+            """Check if an element is a nested node (contains other elements) that should have
+            whitespace-only text nodes removed.
+    
+            Returns True if the element contains any child tags, False otherwise.
+            """
+            if not hasattr(el, 'children'):
+                return False
+            return any(not isinstance(child, NavigableString) for child in el.children)
 
         if is_nested_node(node):
             for el in node.children:
