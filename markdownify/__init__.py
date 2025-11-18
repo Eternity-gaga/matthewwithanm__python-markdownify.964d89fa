@@ -302,11 +302,6 @@ class MarkdownConverter(object):
         return '![%s](%s%s)' % (alt, src, title_part)
 
     def convert_list(self, el, text, convert_as_inline):
-
-        # Converting a list to inline is undefined.
-        # Ignoring convert_to_inline for list.
-
-        nested = False
         before_paragraph = False
         if el.next_sibling and el.next_sibling.name not in ['ul', 'ol']:
             before_paragraph = True
