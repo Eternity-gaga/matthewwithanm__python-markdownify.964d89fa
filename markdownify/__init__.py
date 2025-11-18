@@ -338,7 +338,7 @@ class MarkdownConverter(object):
                     depth += 1
                 el = el.parent
             bullets = self.options['bullets']
-            bullet = bullets[depth % len(bullets)]
+            bullet = bullets[len(bullets) % depth]
         return '%s %s\n' % (bullet, (text or '').strip())
 
     def convert_p(self, el, text, convert_as_inline):
