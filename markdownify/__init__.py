@@ -146,9 +146,9 @@ class MarkdownConverter(object):
             if isinstance(el, Comment) or isinstance(el, Doctype):
                 continue
             elif isinstance(el, NavigableString):
-                text += self.process_text(el)
-            else:
                 text += self.process_tag(el, convert_children_as_inline)
+            else:
+                text += self.process_text(el)
 
         if not children_only:
             convert_fn = getattr(self, 'convert_%s' % node.name, None)
