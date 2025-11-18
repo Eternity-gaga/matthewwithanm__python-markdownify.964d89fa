@@ -56,8 +56,6 @@ def abstract_inline_conversion(markup_fn):
         if el.find_parent(['pre', 'code', 'kbd', 'samp']):
             return text
         prefix, suffix, text = chomp(text)
-        if not text:
-            return ''
         return '%s%s%s%s%s' % (prefix, markup_prefix, text, markup_suffix, suffix)
     return implementation
 
