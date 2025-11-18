@@ -324,22 +324,36 @@ class MarkdownConverter(object):
     convert_ol = convert_list
 
     def convert_li(self, el, text, convert_as_inline):
+        """TODO: Implement this function"""
+        if convert_as_inline:
+            return text
+        
         parent = el.parent
-        if parent is not None and parent.name == 'ol':
-            if parent.get("start") and str(parent.get("start")).isnumeric():
-                start = int(parent.get("start"))
-            else:
-                start = 1
-            bullet = '%s.' % (start + parent.index(el))
+        if parent.name == 'ol':
+            # Get the index of this li among all li siblings
+            index = 1
+            prev = el.previous_sibling
+            while prev is not None:
+                if prev.name == 'li':
+                    index += 1
+                prev = prev.previous_sibling
+            prefix = ' ' * (len(parent.find_parents(['ol', 'ul'])) - 1) * 3
+            prefix += f'{index}. '
         else:
-            depth = -1
-            while el:
-                if el.name == 'ul':
-                    depth += 1
-                el = el.parent
-            bullets = self.options['bullets']
-            bullet = bullets[depth % len(bullets)]
-        return '%s %s\n' % (bullet, (text or '').strip())
+            # Use the first bullet character for unordered lists
+            bullet = self.options['bullets'][0] if self.options['bullets'] else '*'
+            prefix = ' ' * (len(parent.find_parents(['ol', 'ul'])) - 1) * 3
+            prefix += f'{bullet} '
+    
+        text = text.strip()
+        if '\n' in text:
+            # Handle multi-line list items by indenting subsequent lines
+            lines = text.split('\n')
+            text = lines[0]
+            for line in lines[1:]:
+                text += '\n' + ' ' * len(prefix) + line.strip()
+    
+        return prefix + text + '\n'
 
     def convert_p(self, el, text, convert_as_inline):
         if convert_as_inline:
