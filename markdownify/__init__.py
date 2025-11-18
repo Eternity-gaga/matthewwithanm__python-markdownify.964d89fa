@@ -390,7 +390,7 @@ class MarkdownConverter(object):
         colspan = 1
         if 'colspan' in el.attrs and el['colspan'].isdigit():
             colspan = int(el['colspan'])
-        return ' ' + text.strip().replace("\n", " ") + ' |' * colspan
+        return ' ' + ' |' * colspan
 
     def convert_th(self, el, text, convert_as_inline):
         colspan = 1
